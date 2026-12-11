@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "resume-ph-careers",
   "version": "0.0.0",
   "scripts": {
@@ -20,22 +19,11 @@
     "html2pdf.js": "^0.14.0",
     "roboto-fontface": "*",
     "serve": "^14.2.1",
-=======
-  "name": "resume-careers-ph",
-  "version": "0.0.0",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
->>>>>>> origin/main
     "vue": "^3.4.31",
     "vuetify": "^3.6.11"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.5",
-<<<<<<< HEAD
     "@vue/eslint-config-typescript": "^13.0.0",
     "eslint": "^8.57.0",
     "eslint-config-standard": "^17.1.0",
@@ -68,9 +56,3 @@
   "type": "commonjs",
   "homepage": "https://resume.ph.careers"
 }
-=======
-    "vite": "^5.3.3",
-    "vue-router": "^4.4.0"
-  }
-}
->>>>>>> origin/main
