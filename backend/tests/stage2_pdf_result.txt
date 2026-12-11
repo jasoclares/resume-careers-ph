@@ -1,0 +1,4 @@
+﻿valid pdfs: true / true
+badge text in verified=true  PDF: 'utf16be'
+badge text in verified=false PDF: false
+sizes: verified=807931 plain=807216

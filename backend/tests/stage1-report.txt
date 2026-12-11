@@ -1,0 +1,55 @@
+﻿===== A) FAILURE ENVELOPES â€” must all be IDENTICAL =====
+A1 malformed  status=200 body={"ok":false,"error":"invalid_request"}
+A2 unknown    status=200 body={"ok":false,"error":"invalid_request"}
+A3 expired    status=200 body={"ok":false,"error":"invalid_request"}
+A4 bad action status=200 body={"ok":false,"error":"invalid_request"}
+A5 all four bodies identical: True
+
+===== B) SUCCESS + SINGLE-USE =====
+B1 revoke (normal code):
+   HTTP/1.1 200 OK
+   Host: localhost:8091
+   Date: Thu, 10 Sep 2026 16:47:17 GMT
+   Connection: close
+   X-Powered-By: PHP/8.4.7
+   Access-Control-Allow-Origin: *
+   Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+   Access-Control-Allow-Headers: Content-Type
+   Access-Control-Expose-Headers: Content-Disposition
+   X-Content-Type-Options: nosniff
+   Content-Type: application/json; charset=utf-8
+   {"ok":true,"action":"revoke"}
+   --- B2 reuse same code -> status=
+   B2 body={"ok":false,"error":"invalid_request"}   (single-use: ok must be false)
+B3 delete_data (delete code):
+   HTTP/1.1 200 OK
+   Host: localhost:8091
+   Date: Thu, 10 Sep 2026 16:47:17 GMT
+   Connection: close
+   X-Powered-By: PHP/8.4.7
+   Access-Control-Allow-Origin: *
+   Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+   Access-Control-Allow-Headers: Content-Type
+   Access-Control-Expose-Headers: Content-Disposition
+   X-Content-Type-Options: nosniff
+   Content-Type: application/json; charset=utf-8
+   {"ok":true,"action":"delete_data"}
+   B4 reuse status=200 body={"ok":false,"error":"invalid_request"}   (row gone -> ok false)
+
+===== C) CONSTANT-TIME â€” wrong vs expired look equal =====
+C1 malformed  mean_ms=0.0581 min_ms=0.0528
+C2 unknown    mean_ms=0.0555 min_ms=0.0519
+C3 expired    mean_ms=0.0559 min_ms=0.0513
+
+===== D) RATE LIMITING (expect 6th -> 429) =====
+D1: status=200
+D2: status=200
+D3: status=200
+D4: status=200
+D5: status=200
+D6 (final): status=429
+
+===== E) Server uptime sanity: /api/health =====
+{"status":"ok","service":"kabaro-api","db":false,"time":"2026-09-10T16:47:21+00:00"}
+
+REPORT_WRITTEN

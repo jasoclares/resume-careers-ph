@@ -1,0 +1,137 @@
+/* Shared sponsor card styles — single source for landing + builder.
+   Design tokens (mirrored in docs/android-sponsors-spec.md):
+   --kab-green #8dc63f, --kab-green-dark #6fa82e, --kab-ink #1a2010,
+   --kab-pine #2c4416, --kab-paper #f4f9ee, --kab-border #e3edda */
+.sponsor-card {
+  --kab-green: #8dc63f;
+  --kab-green-dark: #6fa82e;
+  --kab-ink: #1a2010;
+  --kab-pine: #2c4416;
+  --kab-paper: #f4f9ee;
+  --kab-border: #e3edda;
+  --kab-dim: #37414d;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--kab-border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--kab-ink);
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+a.sponsor-card:hover {
+  border-color: var(--kab-green);
+  box-shadow: 0 6px 18px rgba(141, 198, 63, 0.22);
+}
+a.sponsor-card:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(141, 198, 63, 0.22);
+}
+.sponsor-card:focus-visible {
+  outline: 3px solid #4a7a1e;
+  outline-offset: 3px;
+}
+.sponsor-card__media {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 96px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--kab-paper);
+}
+.sponsor-card__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sponsor-card__initials {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #4a7a1e;
+}
+.sponsor-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.15rem;
+}
+.sponsor-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sponsor-card__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sponsor-card__pill {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--kab-border);
+  border-radius: 999px;
+  background: #eef3e8;
+  color: #4a5a3a;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sponsor-card__tagline {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--kab-dim);
+}
+.sponsor-card__credential {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #3a6216;
+}
+.sponsor-card__credential i { margin-right: 0.25rem; }
+.sponsor-card__domain {
+  font-size: 0.72rem;
+  color: #6b7684;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sponsor-card--empty {
+  border-style: dashed;
+  border-color: rgba(90, 143, 36, 0.65);
+  background: rgba(255, 255, 255, 0.75);
+}
+.sponsor-card__plus {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(141, 198, 63, 0.14);
+  color: #4a7a1e;
+  font-size: 1.2rem;
+}
+.sponsor-card__skeleton {
+  min-height: 104px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #eef3e8 25%, #f7faf4 50%, #eef3e8 75%);
+  background-size: 200% 100%;
+  animation: sponsor-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes sponsor-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-card, .sponsor-card__skeleton { transition: none; animation: none; }
+}

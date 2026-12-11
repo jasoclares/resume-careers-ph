@@ -1,0 +1,145 @@
+<template>
+  <v-card class="mb-4">
+    <v-card-title class="section-title">
+      Projects / Licenses
+      <v-chip v-if="items.length" color="primary" size="x-small" variant="tonal">{{ items.length }}</v-chip>
+    </v-card-title>
+
+    <v-card-text>
+      <p v-if="!items.length" class="empty-state">
+        No projects or licenses added yet — e.g. Capstone Project, Business Project, or Research Project.
+      </p>
+
+      <TransitionGroup name="entry" tag="div">
+        <div
+          v-for="(item, index) in items"
+          :key="item.id"
+          class="entry-card"
+        >
+          <div class="entry-card__head">
+            <span class="entry-card__index">{{ index + 1 }}</span>
+            <v-btn
+              aria-label="Remove project entry"
+              color="error"
+              density="comfortable"
+              icon="fas fa-trash"
+              size="x-small"
+              variant="text"
+              @click="removeItem(index)"
+            />
+          </div>
+
+          <v-row dense>
+            <v-col cols="12" sm="6">
+              <v-text-field
+                v-model="item.title"
+                autocomplete="off"
+                density="compact"
+                label="Title (e.g. Capstone Project)"
+                variant="outlined"
+              />
+            </v-col>
+            <v-col cols="12" sm="6">
+              <v-text-field
+                v-model="item.link"
+                autocomplete="off"
+                density="compact"
+                label="Reference / ID"
+                variant="outlined"
+              />
+            </v-col>
+            <v-col cols="12">
+              <v-textarea
+                v-model="item.description"
+                autocomplete="off"
+                density="compact"
+                label="Description"
+                rows="2"
+                variant="outlined"
+              />
+            </v-col>
+          </v-row>
+        </div>
+      </TransitionGroup>
+
+      <v-btn
+        color="primary"
+        prepend-icon="fas fa-plus"
+        size="small"
+        variant="tonal"
+        @click="addItem"
+      >
+        Add Project / License
+      </v-btn>
+    </v-card-text>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+  import { ref } from 'vue'
+
+  let nextId = 1
+  const makeItem = () => ({ id: nextId++, title: '', link: '', description: '' })
+
+  const items = ref([makeItem()])
+
+  const addItem = () => {
+    // Find next available ID: max existing + 1, or 1 if array empty
+    const newId = items.value.length > 0
+      ? Math.max(...items.value.map(e => e.id), 0) + 1
+      : 1
+    items.value.push({ id: newId, title: '', link: '', description: '' })
+  }
+
+  const removeItem = (index: number) => {
+    items.value.splice(index, 1)
+  }
+
+  defineExpose({ projects: items })
+</script>
+
+<style scoped>
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.empty-state {
+  font-size: 0.85rem;
+  color: #8a8f98;
+  background: #f5f6f8;
+  border: 1px dashed #dcdfe4;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin: 0 0 1rem;
+}
+.entry-card {
+  border: 1px solid #e8eaed;
+  border-radius: 10px;
+  padding: 0.85rem 1rem 0.25rem;
+  margin-bottom: 0.85rem;
+  background: #fff;
+}
+.entry-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.entry-card__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(141, 198, 63, 0.15);
+  color: #5a8f24;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.entry-enter-active,
+.entry-leave-active { transition: all 0.2s ease; }
+.entry-enter-from,
+.entry-leave-to { opacity: 0; transform: translateY(-6px); }
+</style>

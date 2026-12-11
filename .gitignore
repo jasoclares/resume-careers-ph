@@ -1,0 +1,38 @@
+.DS_Store
+node_modules
+/dist
+
+# local env files (never commit production secrets)
+.env
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Deploy artifacts
+kabaro-resume-deploy.zip
+kabaro-resume-deploy.tar.gz
+
+# Local dev data (verify badge SQLite store + rate-limit state)
+backend/.data/
+
+# Local sponsor source (dev copy; prod lives in sponsors-data/ on the host)
+backend/data/sponsors.json
+backend/data/sponsor-stats-*.json
+
+# Real sponsor logos (dev placeholders excluded via .gitkeep)
+public/sponsors/*
+!public/sponsors/.gitkeep
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

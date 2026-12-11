@@ -1,0 +1,27 @@
+[Mon Nov  9 21:02:44 2026] PHP 8.4.26 Development Server (http://localhost:8091) started
+[Mon Nov  9 21:02:46 2026] [::1]:53138 Accepted
+[Mon Nov  9 21:02:46 2026] BODY_SAFE RAW: '{event_type:verification_completed,rank_class:Officer}' len=54
+[Mon Nov  9 21:02:46 2026] ANALYTICS EVENT IN: []
+[Mon Nov  9 21:02:46 2026] ANALYTICS VALS: [null,null,null,null,null,null,null,null,null]
+[Mon Nov  9 21:02:46 2026] API EXCEPTION: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: analytics_events.event_type in C:\Users\PC\Desktop\KabaroApp\backend\lib\analytics.php:117
+[Mon Nov  9 21:02:46 2026] [::1]:53138 Closing
+[Mon Nov  9 21:03:59 2026] [::1]:53166 Accepted
+[Mon Nov  9 21:03:59 2026] BODY_SAFE RAW: '{"event_type":"verification_completed","rank_class":"Officer","country_bucket":"PH","exp_bucket":"5-10","vessel_type":"Bulk Carrier","cert_class":"COC","education_level":"Bachelor","grad_year_bucket":"2010-2019","event_at":"2026-01-15"}
+' len=238
+[Mon Nov  9 21:03:59 2026] ANALYTICS EVENT IN: {"event_type":"verification_completed","rank_class":"Officer","country_bucket":"PH","exp_bucket":"5-10","vessel_type":"Bulk Carrier","cert_class":"COC","education_level":"Bachelor","grad_year_bucket":"2010-2019","event_at":"2026-01-15"}
+[Mon Nov  9 21:03:59 2026] ANALYTICS VALS: ["verification_completed","Officer","PH","5-10","Bulk Carrier","COC","Bachelor","2010-2019","2026-01-15"]
+[Mon Nov  9 21:03:59 2026] [::1]:53166 Closing
+[Mon Nov  9 21:04:19 2026] [::1]:53187 Accepted
+[Mon Nov  9 21:04:19 2026] [::1]:53187 Closing
+[Mon Nov  9 21:04:19 2026] [::1]:53194 Accepted
+[Mon Nov  9 21:04:19 2026] [::1]:53194 Closing
+[Mon Nov  9 21:05:26 2026] [::1]:53263 Accepted
+[Mon Nov  9 21:05:26 2026] [::1]:53263 Closing
+[Mon Nov  9 21:05:26 2026] [::1]:53264 Accepted
+[Mon Nov  9 21:05:26 2026] [::1]:53264 Closing
+[Mon Nov  9 21:05:59 2026] [::1]:53317 Accepted
+[Mon Nov  9 21:05:59 2026] [::1]:53317 Closing
+[Mon Nov  9 21:05:59 2026] [::1]:53318 Accepted
+[Mon Nov  9 21:05:59 2026] [::1]:53318 Closing
+[Mon Nov  9 21:05:59 2026] [::1]:53319 Accepted
+[Mon Nov  9 21:05:59 2026] [::1]:53319 Closing

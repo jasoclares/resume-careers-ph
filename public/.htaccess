@@ -1,0 +1,42 @@
+# Kabaro Resume Builder -- Apache/LiteSpeed config for cPanel
+# 1) /api/* -> api/index.php (PHP backend)
+# 2) SPA fallback: non-file, non-dir -> index.html (Vue Router deep links)
+# 3) Hashed build assets cached long-term
+#
+# KABARO_VERIFY_MODE: SetEnv works under Apache+mod_php and LiteSpeed.
+# If your host runs PHP-FPM, SetEnv here will NOT reach PHP (FPM drops
+# Apache-set env vars). In that case the env var is read from a .env
+# file by config.php instead -- see backend/.env.example.
+<IfModule mod_env.c>
+  SetEnv KABARO_VERIFY_MODE manual
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Hardening: CLI/cron scripts (bin/) and internal PHP libraries (lib/,
+  # vendor/) are never web-reachable. Filesystem includes by api/index.php
+  # are unaffected - only HTTP access is blocked.
+  # sponsors-data/ holds sponsors.json + aggregate stat counters (File Manager
+  # managed, never in the deploy zip) — block raw web access to it.
+  RewriteRule ^(bin|lib|vendor|sponsors-data)(/|$) - [F,L]
+
+  # Protect deployment configuration files from direct HTTP access.
+  RewriteRule (^|/)\.env(?:\.|$) - [F,L]
+
+  RewriteRule ^api/(.*)$ api/index.php?p=$1 [QSA,L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|sw\.js|site\.webmanifest)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "^(?!sw\.js$)(?!site\.webmanifest$).+\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

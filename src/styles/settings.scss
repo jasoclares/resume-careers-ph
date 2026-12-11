@@ -1,0 +1,81 @@
+/**
+ * src/styles/settings.scss
+ *
+ * Configures SASS variables and Vuetify overwrites
+ */
+
+// https://vuetifyjs.com/features/sass-variables/
+// @use 'vuetify/settings' with (
+//   $color-pack: false
+// );
+
+/* ──────────────────────────────────────────────────────────
+   Site-wide animation utilities
+   ────────────────────────────────────────────────────────── */
+
+@keyframes kab-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kab-fade-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kab-slide-in-left {
+  0% { opacity: 0; transform: translateX(-32px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kab-slide-in-right {
+  0% { opacity: 0; transform: translateX(32px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Staggered animation delay utilities — apply sequentially to grids/lists */
+.kab-anim-delay-0   { animation-delay: 0ms; }
+.kab-anim-delay-50  { animation-delay: 50ms; }
+.kab-anim-delay-100 { animation-delay: 100ms; }
+.kab-anim-delay-150 { animation-delay: 150ms; }
+.kab-anim-delay-200 { animation-delay: 200ms; }
+.kab-anim-delay-300 { animation-delay: 300ms; }
+.kab-anim-delay-400 { animation-delay: 400ms; }
+.kab-anim-delay-500 { animation-delay: 500ms; }
+.kab-anim-delay-600 { animation-delay: 600ms; }
+.kab-anim-delay-700 { animation-delay: 700ms; }
+.kab-anim-delay-800 { animation-delay: 800ms; }
+
+/* Base animation class — fade in and slide up */
+.kab-anim-fade-up {
+  opacity: 0;
+  animation: kab-fade-in-up 0.6s ease-out forwards;
+}
+
+/* Gentle hover lift — applies to cards and tiles */
+.kab-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.kab-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+}
+
+/* Reduced motion preference — disable all entrance animations */
+@media (prefers-reduced-motion: reduce) {
+  .kab-anim-fade-up,
+  .kab-fade-in-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .kab-lift {
+    transition: none !important;
+  }
+}

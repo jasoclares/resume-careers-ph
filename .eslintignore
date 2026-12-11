@@ -1,0 +1,3 @@
+# SCSS / CSS files are parsed as plain JS by ESLint by default;
+# the global styles in src/styles are managed by Vite / Vuetify.
+src/styles/

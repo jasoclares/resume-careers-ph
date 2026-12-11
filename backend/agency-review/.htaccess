@@ -1,0 +1,14 @@
+# ── Kabaro Agency Review panel — path-scoped internal tool ──────────────────
+# All requests route through index.php (SPA-like). Direct .php access is denied.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /agency-review/
+  RewriteCond %{REQUEST_URI} !^/agency-review/index\.php$
+  RewriteRule ^.*$ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -1,0 +1,8 @@
+{
+  "name": "Resume PH Careers",
+  "short_name": "Resume PH",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8dc63f"
+}

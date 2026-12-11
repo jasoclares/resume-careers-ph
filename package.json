@@ -1,0 +1,58 @@
+{
+  "name": "resume-ph-careers",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node -e \"require('fs').copyFileSync('public/.htaccess','dist/.htaccess')\"",
+    "preview": "vite preview",
+    "lint": "eslint . --fix --ignore-path .gitignore --ignore-pattern 'src/styles/**'",
+    "start": "serve dist -s -n -L -p $PORT",
+    "backend:dev": "php -d extension=pdo_sqlite -d extension=sqlite3 -S localhost:8091 backend/router.php",
+    "vendor:mock": "php -d extension=pdo_sqlite -d extension=sqlite3 -S localhost:8092 backend/vendor-mock.php",
+    "deploy:zip": "npm run build && node scripts/build-deploy.mjs"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.2.0",
+    "@mdi/font": "7.4.47",
+    "axios": "^1.7.7",
+    "core-js": "^3.37.1",
+    "html2pdf.js": "^0.14.0",
+    "roboto-fontface": "*",
+    "serve": "^14.2.1",
+    "vue": "^3.4.31",
+    "vuetify": "^3.6.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.5",
+    "@vue/eslint-config-typescript": "^13.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-config-vuetify": "^1.0.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^6.4.0",
+    "eslint-plugin-vue": "^9.27.0",
+    "pinia": "^2.1.7",
+    "sass": "1.77.6",
+    "typescript": "^5.9.3",
+    "unplugin-auto-import": "^0.17.6",
+    "unplugin-fonts": "^1.1.1",
+    "unplugin-vue-components": "^0.27.2",
+    "unplugin-vue-router": "^0.10.0",
+    "vite": "^5.3.3",
+    "vite-plugin-vue-layouts": "^0.11.0",
+    "vite-plugin-vuetify": "^2.0.3",
+    "vue-router": "^4.4.0"
+  },
+  "description": "Resume PH Careers is a free, browser-based resume builder for Filipino job seekers across industries.",
+  "main": ".eslintrc.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "homepage": "https://resume.ph.careers"
+}

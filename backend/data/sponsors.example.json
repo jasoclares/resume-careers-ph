@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updatedAt": "2026-10-15T00:00:00Z",
+  "slots": 3,
+  "sponsors": [
+    {
+      "id": "fake-manning-01",
+      "slot": 1,
+      "name": "Example Manning (FAKE)",
+      "logoUrl": "/sponsors/fake-example.png",
+      "linkUrl": "https://example.com/fake-jobs",
+      "tagline": "Fake listing for local testing only",
+      "status": "active",
+      "startDate": "2026-01-01",
+      "endDate": "2027-01-01",
+      "platforms": ["web", "android"],
+      "order": 1,
+      "credential": "FAKE-LICENSE No. 000-0000"
+    },
+    {
+      "id": "slot-2-empty",
+      "slot": 2,
+      "name": "",
+      "logoUrl": "",
+      "linkUrl": "",
+      "tagline": "",
+      "status": "empty",
+      "startDate": null,
+      "endDate": null,
+      "platforms": ["web", "android"],
+      "order": 2
+    },
+    {
+      "id": "fake-training-03",
+      "slot": 3,
+      "name": "Example Training (FAKE)",
+      "logoUrl": "/sponsors/fake-training.png",
+      "linkUrl": "https://example.com/fake-courses",
+      "tagline": "Expired fake listing for testing",
+      "status": "active",
+      "startDate": "2025-01-01",
+      "endDate": "2025-12-31",
+      "platforms": ["web", "android"],
+      "order": 3,
+      "credential": "FAKE-ACCREDITATION No. 000-0000"
+    }
+  ]
+}

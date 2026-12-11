@@ -1,0 +1,24 @@
+﻿===== A) /api/verify/check outcomes =====
+A1 valid code   status=200 body={"ok":true,"verified":true}
+A2 expired      status=200 body={"ok":true,"verified":false}
+A3 unknown      status=200 body={"ok":true,"verified":false}
+A4 malformed    status=200 body={"ok":true,"verified":false}
+A5 negative bodies identical: True
+
+===== B) check rate limiting (separate bucket; 6th -> 429) =====
+B1: status=200
+B2: status=200
+B3: status=200
+B4: status=200
+B5: status=200
+B6: status=429
+
+===== C) export-pdf over HTTP (badge flag accepted) =====
+C1 verified=true  -> 200 application/pdf 104672
+C2 repeat         -> 200 application/pdf 104672
+
+===== D) /api/resumes guard still 410 =====
+D1 POST /api/resumes  -> 410
+D2 GET  /api/resumes/1 -> 410
+
+REPORT_WRITTEN

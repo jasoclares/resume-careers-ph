@@ -1,0 +1,636 @@
+/* Resume PH Careers supporting-page design system */
+
+/* About */
+.about-page {
+  background: #f8f9f5;
+  color: #20251d;
+}
+
+.about-page .about-hero {
+  min-height: 68vh;
+  padding: clamp(7rem, 10vw, 10rem) clamp(1rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(141, 198, 63, 0.22), transparent 28%),
+    #f3f5ef;
+  border: 0;
+  text-align: left;
+}
+
+.about-page .about-grain,
+.about-page .about-accent {
+  display: none;
+}
+
+.about-page .about-hero__content {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about-page .about-eyebrow {
+  justify-content: flex-start;
+  color: #557d24;
+}
+
+.about-page .eyebrow-line {
+  display: none;
+}
+
+.about-page .about-hero__content h1 {
+  max-width: 930px;
+  margin-bottom: 1.25rem;
+  color: #20251d;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.about-page .about-tagline {
+  max-width: 650px;
+  margin: 0;
+  color: #72796f;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.about-page .about-main {
+  padding: clamp(5rem, 8vw, 8rem) clamp(1rem, 5vw, 5rem);
+  background: #f8f9f5;
+}
+
+.about-page .about-container {
+  max-width: 1240px;
+}
+
+.about-page .story-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-page .story-card {
+  grid-column: span 6;
+  min-height: 310px;
+  justify-content: flex-end;
+  border: 1px solid #e1e5dc;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.about-page .story-card:first-child {
+  grid-column: span 7;
+  background: #20251d;
+  border-color: #20251d;
+}
+
+.about-page .story-card:nth-child(2) {
+  grid-column: span 5;
+  background: #edf5e5;
+}
+
+.about-page .story-card:first-child h2,
+.about-page .story-card:first-child p {
+  color: #fff;
+}
+
+.about-page .story-card__icon-wrap {
+  width: 52px;
+  height: 52px;
+  margin-bottom: auto;
+  border-radius: 14px;
+  background: #edf5e5;
+  color: #557d24;
+  box-shadow: none;
+}
+
+.about-page .story-card:first-child .story-card__icon-wrap {
+  background: #8dc63f;
+  color: #20251d;
+}
+
+.about-page .story-card h2 {
+  color: #20251d;
+  font-size: 1.35rem;
+}
+
+.about-page .story-card p {
+  color: #72796f;
+}
+
+.about-page .features-section {
+  margin-bottom: 1.25rem;
+  padding: clamp(2.5rem, 5vw, 4.25rem);
+  border: 1px solid #e1e5dc;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.about-page .features-section__header {
+  margin-bottom: 2rem;
+}
+
+.about-page .features-section__tag {
+  color: #557d24;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+
+.about-page .awards-divider {
+  background: #dce4d4;
+}
+
+.about-page .features-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.about-page .feature-item {
+  padding: 1rem 1.1rem;
+  border: 1px solid #e1e5dc;
+  border-radius: 12px;
+  background: #f8f9f5;
+  color: #59615b;
+}
+
+.about-page .feature-item__check {
+  background: #8dc63f;
+  color: #20251d;
+}
+
+.about-page .about-cta {
+  padding: clamp(4rem, 8vw, 7rem) 2rem;
+  border: 1px solid #cfe0be;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(141, 198, 63, 0.24), transparent 30%),
+    #edf5e5;
+  box-shadow: none;
+}
+
+.about-page .about-cta__glow {
+  display: none;
+}
+
+.about-page .about-cta__inner h2 {
+  color: #20251d;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  letter-spacing: -0.055em;
+}
+
+.about-page .about-cta__inner p {
+  max-width: 680px;
+  margin: 0 auto 1.25rem;
+  color: #72796f;
+}
+
+.about-page .about-cta__inner p a {
+  color: #557d24;
+}
+
+.about-page .about-cta__btn {
+  border-radius: 12px;
+  background: #8dc63f;
+  color: #20251d;
+  box-shadow: 0 12px 28px rgba(141, 198, 63, 0.24);
+}
+
+/* Contact */
+.contact-page {
+  background: #f8f9f5;
+  color: #20251d;
+}
+
+.contact-page .contact-hero {
+  min-height: 62vh;
+  padding: clamp(7rem, 10vw, 10rem) clamp(1rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(141, 198, 63, 0.2), transparent 28%),
+    #f3f5ef;
+  color: #20251d;
+  text-align: left;
+}
+
+.contact-page .contact-hero__glow {
+  display: none;
+}
+
+.contact-page .contact-hero__content {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.contact-page .contact-eyebrow {
+  justify-content: flex-start;
+  color: #557d24;
+}
+
+.contact-page .eyebrow-line {
+  display: none;
+}
+
+.contact-page .contact-hero h1 {
+  max-width: 880px;
+  margin-bottom: 1.25rem;
+  color: #20251d;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.contact-page .contact-intro {
+  max-width: 620px;
+  margin: 0;
+  color: #72796f;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.contact-page .contact-hero__btn {
+  border-radius: 12px;
+  background: #8dc63f;
+  color: #20251d;
+  box-shadow: 0 12px 28px rgba(141, 198, 63, 0.24);
+}
+
+.contact-page .contact-main {
+  max-width: 1240px;
+  padding: clamp(5rem, 8vw, 8rem) clamp(1rem, 5vw, 5rem);
+  background: #f8f9f5;
+}
+
+.contact-page .contact-container {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-page .contact-section {
+  grid-column: span 5;
+  padding: 2.25rem;
+  border: 1px solid #e1e5dc;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.contact-page .contact-section--wide {
+  grid-column: span 7;
+  grid-row: span 2;
+  background: #edf5e5;
+}
+
+.contact-page .contact-section h2 {
+  color: #20251d;
+  font-size: 1.35rem;
+}
+
+.contact-page .contact-section h2::after {
+  background: #8dc63f;
+}
+
+.contact-page .contact-section__sub {
+  color: #72796f;
+}
+
+.contact-page .contact-form {
+  gap: 1.1rem;
+}
+
+.contact-page .contact-field__label {
+  color: #59615b;
+}
+
+.contact-page .contact-field__input {
+  border: 1px solid #dce2d7;
+  border-radius: 10px;
+  background: #fff;
+  color: #20251d;
+}
+
+.contact-page .contact-field__input:focus {
+  border-color: #8dc63f;
+  box-shadow: 0 0 0 3px rgba(141, 198, 63, 0.12);
+}
+
+.contact-page .contact-form__submit {
+  border: 0;
+  border-radius: 12px;
+  background: #8dc63f;
+  color: #20251d;
+  box-shadow: 0 12px 28px rgba(141, 198, 63, 0.24);
+}
+
+.contact-page .contact-channels__icon {
+  border-radius: 10px;
+  background: #edf5e5;
+  color: #557d24;
+}
+
+.contact-page .contact-faq {
+  gap: 1.1rem;
+}
+
+.contact-page .contact-cta {
+  padding: clamp(4rem, 8vw, 7rem) 2rem;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(141, 198, 63, 0.22), transparent 30%),
+    #edf5e5;
+  color: #20251d;
+}
+
+.contact-page .contact-cta__glow {
+  display: none;
+}
+
+.contact-page .contact-cta__inner h2 {
+  color: #20251d;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  letter-spacing: -0.055em;
+}
+
+.contact-page .contact-cta__btn {
+  border-radius: 12px;
+  background: #8dc63f;
+  color: #20251d;
+  box-shadow: 0 12px 28px rgba(141, 198, 63, 0.24);
+}
+
+/* Privacy / shared legal document */
+.privacy-page .legal-page,
+.privacy-page {
+  background: #f8f9f5;
+  color: #20251d;
+}
+
+.privacy-page .legal-hero {
+  min-height: 62vh;
+  padding: clamp(7rem, 10vw, 10rem) clamp(1rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(141, 198, 63, 0.2), transparent 28%),
+    #f3f5ef;
+  border: 0;
+  text-align: left;
+}
+
+.privacy-page .legal-grain,
+.privacy-page .legal-accent {
+  display: none;
+}
+
+.privacy-page .legal-hero__content {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.privacy-page .legal-eyebrow {
+  justify-content: flex-start;
+  color: #557d24;
+}
+
+.privacy-page .eyebrow-line {
+  display: none;
+}
+
+.privacy-page .legal-hero__content h1 {
+  max-width: 920px;
+  margin-bottom: 1.25rem;
+  color: #20251d;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.privacy-page .legal-hero__content h1 em {
+  color: #557d24;
+}
+
+.privacy-page .legal-hero__content h1 em::after {
+  display: none;
+}
+
+.privacy-page .legal-tagline {
+  max-width: 720px;
+  margin: 0;
+  color: #72796f;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.privacy-page .legal-main {
+  padding: clamp(5rem, 8vw, 8rem) clamp(1rem, 5vw, 5rem);
+  background: #f8f9f5;
+}
+
+.privacy-page .legal-container {
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.35fr) minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  align-items: start;
+}
+
+.privacy-page .npc-card,
+.privacy-page .legal-toc,
+.privacy-page .legal-contact,
+.privacy-page .legal-back-link {
+  grid-column: 1;
+}
+
+.privacy-page .legal-section {
+  grid-column: 2;
+  margin: 0 0 1.25rem;
+  padding: 2.25rem;
+  border: 1px solid #e1e5dc;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.privacy-page .npc-card {
+  position: sticky;
+  top: 92px;
+  margin: 0;
+  padding: 2rem;
+  border: 1px solid #20251d;
+  border-radius: 20px;
+  background: #20251d;
+  box-shadow: none;
+}
+
+.privacy-page .npc-grain,
+.privacy-page .npc-glow {
+  display: none;
+}
+
+.privacy-page .npc-inner {
+  display: block;
+}
+
+.privacy-page .npc-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  background: #8dc63f;
+  color: #20251d;
+  box-shadow: none;
+}
+
+.privacy-page .npc-copy h2 {
+  color: #fff;
+}
+
+.privacy-page .npc-copy p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.privacy-page .legal-toc {
+  position: sticky;
+  top: 430px;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  background: #edf5e5;
+  box-shadow: none;
+}
+
+.privacy-page .legal-toc h2 {
+  color: #20251d;
+}
+
+.privacy-page .legal-toc a {
+  color: #557d24;
+}
+
+.privacy-page .legal-section h2 {
+  color: #20251d;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.privacy-page .legal-section h2::before {
+  width: 4px;
+  height: 22px;
+  background: #8dc63f;
+}
+
+.privacy-page .legal-section__lead,
+.privacy-page .legal-section ol li,
+.privacy-page .legal-sublist {
+  color: #72796f;
+}
+
+.privacy-page .legal-item__num {
+  border-radius: 8px;
+  background: #edf5e5;
+  color: #557d24;
+  box-shadow: none;
+}
+
+.privacy-page .legal-contact {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.privacy-page .legal-back-link {
+  justify-self: start;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid #dce2d7;
+  border-radius: 10px;
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .about-page .story-grid,
+  .contact-page .contact-container,
+  .privacy-page .legal-container {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .story-card,
+  .about-page .story-card:first-child,
+  .about-page .story-card:nth-child(2),
+  .contact-page .contact-section,
+  .contact-page .contact-section--wide,
+  .privacy-page .npc-card,
+  .privacy-page .legal-toc,
+  .privacy-page .legal-section,
+  .privacy-page .legal-contact,
+  .privacy-page .legal-back-link {
+    grid-column: 1;
+  }
+
+  .privacy-page .npc-card,
+  .privacy-page .legal-toc {
+    position: relative;
+    top: auto;
+  }
+
+  .privacy-page .legal-section {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-page .about-hero,
+  .contact-page .contact-hero,
+  .privacy-page .legal-hero {
+    min-height: 58vh;
+    padding: 6rem 1rem 4rem;
+  }
+
+  .about-page .about-hero__content h1,
+  .contact-page .contact-hero h1,
+  .privacy-page .legal-hero__content h1 {
+    font-size: clamp(3rem, 14vw, 4.5rem);
+  }
+
+  .about-page .about-main,
+  .contact-page .contact-main,
+  .privacy-page .legal-main {
+    padding: 4.5rem 1rem;
+  }
+
+  .about-page .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .story-card,
+  .about-page .story-card:first-child,
+  .about-page .story-card:nth-child(2) {
+    grid-column: 1;
+    min-height: 0;
+  }
+
+  .about-page .features-section,
+  .contact-page .contact-section,
+  .privacy-page .legal-section {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .about-page .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-page .contact-section--wide {
+    grid-row: auto;
+  }
+
+  .contact-page .contact-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .contact-page *,
+  .privacy-page * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
