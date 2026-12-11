@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**
  * main.js
  *
@@ -19,3 +20,17 @@ registerPlugins(app)
 
 app.mount('#app')
 
+=======
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import { createVuetify } from 'vuetify'
+import 'vuetify/dist/vuetify.sass'
+
+const vuetify = createVuetify()
+
+createApp(App)
+  .use(router)
+  .use(vuetify)
+  .mount('#app')
+>>>>>>> origin/main
