@@ -101,7 +101,7 @@
                 text: `Consent prompt. You can choose whether to allow sharing on launch. Nothing is sent unless you explicitly choose to allow sharing.`,
               },
               {
-                text: `No personal information. If you allow it, only broad aggregated categories are sent: Job Category, Experience Range, Credential Type, Education Level, and Graduation Decade. No name, email, user ID, device identifier, tracking pixels, or personal credentials are attached.`,
+                text: `No personal information. If you allow it, only broad aggregated categories are sent: Job Category, Country or Location Bucket, Experience Range, Credential Type, Education Level, Graduation Decade, and Employment Arrangement. No name, email, user ID, device identifier, tracking pixels, exact address, employer or school name, or resume JSON is attached.`,
               },
               {
                 text: `Generalized on your device. Each value is reduced to a broad bucket on your device first. Free-text fields such as employer, workplace, and school names, skills, job descriptions, and certificate numbers are never read by the trend feature.`,

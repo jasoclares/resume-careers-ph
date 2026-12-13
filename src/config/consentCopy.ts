@@ -17,23 +17,25 @@
  *
  * The resume itself - including ALL personal details - NEVER leaves the
  * device: drafts live in localStorage and the PDF is rendered in the browser.
- * The only payload that can ever leave is the five anonymous trend buckets,
- * and only after the user selects "Allow Sharing".
+ * Only generalized resume statistics can leave, and only after the user
+ * selects "Allow Sharing".
  */
 
 export const CONSENT_COPY = {
   /** One-time first-launch trend consent modal (shown once, before anything is sent) */
   trendsTitle: 'Help improve resume-building insights',
-  trendsBody: 'Resume PH Careers can share five broad, aggregated values from your resume to help improve general insights for Filipino job seekers across industries.',
-  trendsValueIntro: 'Only these five values are ever shared, each reduced to a broad category on your device before anything is sent:',
+  trendsBody: 'Resume PH Careers can share generalized resume statistics to help improve general insights for Filipino job seekers across industries.',
+  trendsValueIntro: 'Only these broad categories are shared, derived on your device before anything is sent:',
   trendsValues: [
     'Job Category',
+    'Country or Location Bucket',
     'Experience Range',
     'Credential Type',
     'Education Level',
     'Graduation Decade',
+    'Employment Arrangement',
   ],
-  trendsPrivacyNote: 'No personal information leaves your device: no names, photos, contact details, or exact dates or locations. Your resume itself is never uploaded, and declining changes nothing about how the builder works.',
+  trendsPrivacyNote: 'No personal information leaves your device: no names, photos, contact details, employer or school names, exact addresses, or resume JSON. Your resume itself is never uploaded, and declining changes nothing about how the builder works.',
   declineLabel: 'Decline',
   allowLabel: 'Allow Sharing',
 

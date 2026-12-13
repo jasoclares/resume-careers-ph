@@ -14,11 +14,22 @@ localStorage, with no account or server-side resume storage.
 | POST   | `/api/export-pdf`   | Optional server-side PDF endpoint             |
 | POST   | `/api/analytics/event` | Consent-aware analytics/sponsor counters   |
 | GET    | `/api/sponsors`     | File-based sponsor payload                    |
+| POST   | `/api/resume-statistics` | Anonymous generalized resume download statistics |
 
 > **Experimental (not used by the frontend):** `resumes` routes return `410 Gone`
 > because the product is offline-first. Do not delete `lib/db.php`: active
 > analytics uses it. `backend/schema.sql` is only a verification-specific
 > migration and is not required for active analytics.
+
+### Resume statistics
+
+`POST /api/resume-statistics` accepts only the approved generalized categories
+and writes one row to `resume_statistics` in the dedicated Resume PH Careers
+database. Configure `RESUME_DB_*` separately from `KABARO_DB_*`.
+
+Import `backend/migrations/resume_statistics.sql` through phpMyAdmin into the
+dedicated `RESUME_DB_NAME` database. The migration is repeatable and does not
+alter or drop existing tables.
 
 ---
 

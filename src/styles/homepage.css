@@ -63,7 +63,7 @@
 /* Hero */
 .main-container .hero-section.hero-section {
   height: 92svh;
-  min-height: 680px;
+  min-height: 760px;
   background: #20251d;
 }
 
@@ -82,9 +82,9 @@
   max-width: none;
   height: 100%;
   margin: 0 auto;
-  padding: 8rem 0 5rem;
+  padding: clamp(8rem, 12vh, 10rem) 0 5rem;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: left;
 }
 
@@ -185,15 +185,18 @@
   max-width: 1240px;
   padding: 0;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
   border-top: 1px solid #d9dfd3;
   border-bottom: 1px solid #d9dfd3;
 }
 
 .main-container .stats-section .stat-item {
+  min-width: 0;
+  width: 100%;
   min-height: 190px;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 2.25rem 1.75rem;
+  padding: 2.25rem 1.25rem;
   text-align: left;
   border-left: 1px solid #d9dfd3;
 }
@@ -217,9 +220,10 @@
 
 .main-container .stats-section .stat-item__value {
   color: #20251d;
-  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-size: clamp(1.9rem, 2.6vw, 2.8rem);
   line-height: 1;
   letter-spacing: -0.055em;
+  white-space: nowrap;
 }
 
 .main-container .stats-section .stat-item__label {
@@ -1077,12 +1081,12 @@
 
   .main-container .hero-section.hero-section {
     height: 100svh;
-    min-height: 620px;
+    min-height: 720px;
   }
 
   .main-container .hero-section .hero-content {
     width: calc(100% - 2rem);
-    padding: 7rem 0 4.5rem;
+    padding: 6.5rem 0 4.5rem;
   }
 
   .main-container .hero-section .hero-subtitle {

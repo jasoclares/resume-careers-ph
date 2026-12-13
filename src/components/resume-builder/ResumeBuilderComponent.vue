@@ -412,8 +412,8 @@
 
   // PDF export is 100% browser-side: the resume (with all personal details)
   // is rendered from the on-screen preview and NEVER sent to any server or
-  // database. The five anonymous trend buckets can only leave through the
-  // one-time first-launch modal described above.
+  // database. After a successful download, only generalized resume statistics
+  // can leave through the existing one-time consent flow.
   async function generatePDF () {
     if (!hasData.value) {
       alert('Please fill in some details first.')
@@ -438,6 +438,9 @@
       if (trendsConsentAsked && trendsAllowed.value) {
         void import('@/services/analyticsService').then(m => {
           void m.sendTrendsOnDownload(resumeData.value, true)
+        }).catch(() => {})
+        void import('@/services/resumeStatisticsService').then(m => {
+          void m.sendResumeStatisticsOnDownload(resumeData.value, true)
         }).catch(() => {})
       }
     } catch (e) {

@@ -17,6 +17,8 @@
 
 $KABARO_CONFIG = require __DIR__ . '/../lib/config.php';
 require __DIR__ . '/../lib/db.php';
+require __DIR__ . '/../lib/resume_db.php';
+require __DIR__ . '/../lib/resume_statistics.php';
 require __DIR__ . '/../lib/pdf.php';
 require __DIR__ . '/../lib/verify.php';
 require __DIR__ . '/../lib/review.php';
@@ -166,15 +168,43 @@ function kabaro_health () {
   $cfg = $GLOBALS['KABARO_CONFIG'];
   $dbConfigured = !empty($cfg['db_configured']);
   $dbAvailable  = KabaroDb::available($cfg);
+  $resumeDbConfigured = !empty($cfg['resume_db_configured']);
+  $resumeDbAvailable = ResumeDb::available($cfg);
   kabaro_json(200, array(
     'ok'             => true,
     'db_configured'  => (bool) $dbConfigured,
     'db'             => $dbAvailable,
+    'resume_db_configured' => (bool) $resumeDbConfigured,
+    'resume_db'      => $resumeDbAvailable,
     'status'         => 'ok',
     'service'        => 'kabaro-api',
     'verify_mode'    => (string) $cfg['verify_mode'],
     'time'           => date('c'),
   ));
+}
+
+function kabaro_resume_statistics () {
+  $body = kabaro_body();
+  list($ok, $event, $errors) = ResumeStatistics::validate($body);
+  if (!$ok) {
+    kabaro_json(422, array(
+      'error' => 'Invalid resume statistics payload',
+      'details' => $errors,
+    ));
+  }
+
+  $pdo = ResumeDb::connect($GLOBALS['KABARO_CONFIG']);
+  if ($pdo === null) {
+    kabaro_json(503, array('error' => 'Resume statistics database unavailable'));
+  }
+
+  try {
+    $eventId = ResumeStatistics::record($pdo, $event);
+    kabaro_json(201, array('ok' => true, 'event_id' => $eventId));
+  } catch (Throwable $e) {
+    error_log('ResumeStatistics: ' . $e->getMessage());
+    kabaro_json(500, array('error' => 'Unable to record resume statistics'));
+  }
 }
 
 function kabaro_export_pdf () {
@@ -516,6 +546,8 @@ if ($path === 'health' && $method === 'GET') {
     kabaro_sponsor_stat_event($peek);
   }
   kabaro_analytics_event($peek);
+} elseif ($path === 'resume-statistics' && $method === 'POST') {
+  kabaro_resume_statistics();
 } elseif ($path === 'sponsors' && ($method === 'GET' || $method === 'OPTIONS')) {
   if ($method === 'OPTIONS') {
     $origin = isset($_SERVER['HTTP_ORIGIN']) ? (string) $_SERVER['HTTP_ORIGIN'] : '';

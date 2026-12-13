@@ -87,6 +87,21 @@ function kabaro_env ($name, $default) {
                && (getenv('KABARO_DB_NAME') !== false)
                && (getenv('KABARO_DB_USER') !== false);
 
+  // ── Resume PH Careers statistics database (separate from KabaroDb) ──────
+  // These values are intentionally independent from KABARO_DB_*.
+  $resumeDbHost = kabaro_env('RESUME_DB_HOST', '');
+  $resumeDbName = kabaro_env('RESUME_DB_NAME', '');
+  $resumeDbUser = kabaro_env('RESUME_DB_USER', '');
+  $resumeDbPassword = kabaro_env('RESUME_DB_PASS', '');
+  $resumeDbPort = (int) kabaro_env('RESUME_DB_PORT', '3306');
+  $resumeDbConfigured = (getenv('RESUME_DB_HOST') !== false)
+                     && (getenv('RESUME_DB_NAME') !== false)
+                     && (getenv('RESUME_DB_USER') !== false)
+                     && (getenv('RESUME_DB_PASS') !== false)
+                     && $resumeDbHost !== ''
+                     && $resumeDbName !== ''
+                     && $resumeDbUser !== '';
+
 return array(
   'db_host'     => $dbHost,
   'db_name'     => $dbName,
@@ -94,6 +109,13 @@ return array(
   'db_password' => $dbPassword,
   'db_port'     => $dbPort,
   'db_configured' => $dbConfigured,
+
+  'resume_db_host'     => $resumeDbHost,
+  'resume_db_name'     => $resumeDbName,
+  'resume_db_user'     => $resumeDbUser,
+  'resume_db_password' => $resumeDbPassword,
+  'resume_db_port'     => $resumeDbPort,
+  'resume_db_configured' => $resumeDbConfigured,
 
   'max_payload_kb' => 1024,               // reject resume payloads > 1 MB
   'allow_origin'   => kabaro_env('KABARO_CORS_ORIGIN', 'https://resume.ph.careers'),
