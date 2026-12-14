@@ -443,8 +443,13 @@
 }
 
 .resume-page-bg .builder-actions .v-alert,
-.resume-page-bg .builder-actions .sponsor-slot {
+.resume-page-bg .builder-actions .sponsor-slot,
+.resume-page-bg .builder-actions .export-format-select {
   grid-column: 1 / -1;
+}
+
+.resume-page-bg .builder-actions .export-format-select {
+  margin-bottom: 0.1rem;
 }
 
 .resume-page-bg .builder-actions .v-btn {

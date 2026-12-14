@@ -42,6 +42,17 @@
         </v-card>
 
         <div class="builder-actions kab-anim-fade-up kab-anim-delay-500">
+          <v-select
+            v-model="exportFormat"
+            class="export-format-select"
+            density="comfortable"
+            hide-details
+            item-title="label"
+            item-value="value"
+            :items="EXPORT_FORMATS"
+            label="Export format"
+            variant="outlined"
+          />
           <v-alert
             v-if="draftNotice"
             class="draft-notice"
@@ -111,7 +122,7 @@
                 <span aria-hidden="true" class="preview-toolbar__dot" />
                 Live resume preview
               </span>
-              <span class="preview-toolbar__format">A4 document</span>
+              <span class="preview-toolbar__format">{{ exportFormatLabel }}</span>
             </div>
             <div class="preview-stage">
               <ResumePreview
@@ -243,6 +254,7 @@
   const skillsRef = ref<any>(null)
   const projectsRef = ref<any>(null)
   const isGenerating = ref(false)
+  const exportFormat = ref<'a4' | 'letter'>('a4')
   const draftNotice = ref(false)
   const storageWarning = ref('')
   const downloaded = ref(false)
@@ -271,6 +283,14 @@
   const trendsSent = ref(false)
   const attributed = ref(false)
   const sampleLoadedModal = ref(false)
+
+  const EXPORT_FORMATS = [
+    { label: 'A4', value: 'a4' },
+    { label: 'US Letter', value: 'letter' },
+  ] as const
+
+  const exportFormatLabel = computed(() =>
+    EXPORT_FORMATS.find(format => format.value === exportFormat.value)?.label || 'A4')
 
   // The credit badge is active as soon as the user toggles it on; it has no
   // connection to trend sharing.
@@ -426,10 +446,10 @@
       if (!previewSection) throw new Error('Preview not found')
       const opt = {
         margin: [10, 10, 10, 10] as [number, number, number, number],
-        filename: 'resume-ph-careers.pdf',
+        filename: `resume-ph-careers-${exportFormat.value}.pdf`,
         image: { type: 'jpeg' as const, quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm' as const, format: 'a4' as const, orientation: 'portrait' as const },
+        jsPDF: { unit: 'mm' as const, format: exportFormat.value, orientation: 'portrait' as const },
       }
       await html2pdf().set(opt).from(previewSection).save()
       downloaded.value = true

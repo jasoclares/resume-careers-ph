@@ -53,12 +53,12 @@
       </p>
 
       <div class="hero-buttons">
-        <a
+        <router-link
           class="primary-btn"
-          href="/resume-builder"
+          to="/resume-builder"
         >
           <span>Build Your Resume Now — Free</span>
-        </a>
+        </router-link>
         <a
           class="secondary-btn"
           href="#get-started"
