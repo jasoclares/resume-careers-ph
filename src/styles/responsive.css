@@ -1,0 +1,54 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 0;
+}
+
+img,
+video,
+iframe,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .v-application,
+  .v-main {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .brand-link {
+    gap: 0.5rem;
+  }
+
+  .site-header .brand-text {
+    font-size: 0.875rem;
+  }
+
+  .site-header .logo--main {
+    width: 30px;
+    height: 30px;
+  }
+}

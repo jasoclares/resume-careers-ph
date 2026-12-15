@@ -1080,21 +1080,24 @@
   }
 
   .main-container .hero-section.hero-section {
-    height: 100svh;
-    min-height: 720px;
+    height: auto;
+    min-height: max(40rem, 100svh);
   }
 
   .main-container .hero-section .hero-content {
     width: calc(100% - 2rem);
-    padding: 6.5rem 0 4.5rem;
+    height: auto;
+    min-height: inherit;
+    padding: clamp(4rem, 9vh, 5.5rem) 0 5.5rem;
   }
 
   .main-container .hero-section .hero-subtitle {
-    font-size: clamp(2.7rem, 13vw, 4rem);
+    font-size: clamp(2.15rem, 11.5vw, 3.6rem);
   }
 
   .main-container .hero-section .hero-description {
     font-size: 0.95rem;
+    line-height: 1.55;
   }
 
   .main-container .hero-section .hero-buttons {
@@ -1104,6 +1107,14 @@
   .main-container .hero-section .primary-btn,
   .main-container .hero-section .secondary-btn {
     width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .main-container .hero-section .hero-scroll-cue {
+    display: none;
   }
 
   .main-container .stats-section.stats-section {
@@ -1211,6 +1222,57 @@
 
   .main-container .about-content .awards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-container .hero-section .hero-content {
+    width: calc(100% - 1.5rem);
+  }
+
+  .main-container .hero-section .hero-subtitle {
+    font-size: clamp(2rem, 11vw, 2.5rem);
+  }
+
+  .main-container .hero-section .hero-description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 600px) {
+  .main-container .hero-section.hero-section {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .main-container .hero-section .hero-content {
+    height: auto;
+    min-height: inherit;
+    padding: 2rem 1rem;
+  }
+
+  .main-container .hero-section .hero-logo-wrap {
+    display: none;
+  }
+
+  .main-container .hero-section .hero-content::before {
+    margin-bottom: 0.6rem;
+  }
+
+  .main-container .hero-section .hero-subtitle {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+  }
+
+  .main-container .hero-section .hero-description {
+    max-width: 760px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .main-container .hero-section .hero-scroll-cue {
+    display: none;
   }
 }
 
