@@ -619,7 +619,7 @@
       pi.photo = (typeof d.personalInfo.photo === 'string' && d.personalInfo.photo) ? d.personalInfo.photo : null
     }
     // ---- Experience ----
-    const experienceKeys = ['id', 'company', 'position', 'vessel', 'duration', 'description']
+    const experienceKeys = ['id', 'company', 'position', 'vessel', 'startDate', 'endDate', 'duration', 'description']
     let experienceItems = (Array.isArray(d?.experience) ? d.experience : [])
     experienceItems = experienceItems.map((i: any) => fillRow(i, experienceKeys))
     // Validate/fix IDs: keep first valid, generate replacement for missing/duplicate
@@ -697,6 +697,8 @@
         company: 'TechSolutions Inc.',
         position: 'IT Support Intern',
         vessel: '',
+        startDate: '2023-01-01',
+        endDate: '',
         duration: 'Jan 2023 – Present',
         grt: '',
         kw: '',
@@ -756,7 +758,7 @@
       })
     }
     // Experience: first entry gets id=1 (convention from makeItem()/nextId++)
-    if (experienceRef.value) experienceRef.value.experience.splice(0, experienceRef.value.experience.length, { id: 1, company: '', position: '', vessel: '', duration: '', description: '' })
+    if (experienceRef.value) experienceRef.value.experience.splice(0, experienceRef.value.experience.length, { id: 1, company: '', position: '', vessel: '', startDate: '', endDate: '', duration: '', description: '' })
     // Education: first entry gets id=1 (convention from makeItem()/nextId++)
     if (educationRef.value) educationRef.value.education.splice(0, educationRef.value.education.length, { id: 1, school: '', degree: '', year: '', description: '' })
     // Skills

@@ -53,16 +53,27 @@
                 v-model="item.vessel"
                 autocomplete="off"
                 density="compact"
-                label="Workplace"
+                label="Company Office Location"
                 variant="outlined"
               />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="3">
               <v-text-field
-                v-model="item.duration"
+                v-model="item.startDate"
                 autocomplete="off"
                 density="compact"
-                label="Duration (e.g. Jan 2022 – Dec 2023)"
+                label="From"
+                type="date"
+                variant="outlined"
+              />
+            </v-col>
+            <v-col cols="12" sm="3">
+              <v-text-field
+                v-model="item.endDate"
+                autocomplete="off"
+                density="compact"
+                label="To"
+                type="date"
                 variant="outlined"
               />
             </v-col>
@@ -72,7 +83,8 @@
                 autocomplete="off"
                 density="compact"
                 label="Description / Duties"
-                rows="2"
+                rows="5"
+                auto-grow
                 variant="outlined"
               />
             </v-col>
@@ -94,10 +106,10 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { ref, watch } from 'vue'
 
   let nextId = 1
-  const makeItem = () => ({ id: nextId++, company: '', position: '', vessel: '', duration: '', description: '' })
+  const makeItem = () => ({ id: nextId++, company: '', position: '', vessel: '', startDate: '', endDate: '', duration: '', description: '' })
 
   const items = ref([makeItem()])
 
@@ -106,12 +118,30 @@
     const newId = items.value.length > 0
       ? Math.max(...items.value.map(e => e.id), 0) + 1
       : 1
-    items.value.push({ id: newId, company: '', position: '', vessel: '', duration: '', description: '' })
+    items.value.push({ id: newId, company: '', position: '', vessel: '', startDate: '', endDate: '', duration: '', description: '' })
   }
 
   const removeItem = (index: number) => {
     items.value.splice(index, 1)
   }
+
+  const formatDate = (value: string) => {
+    if (!value) return ''
+    const [year, month] = value.split('-')
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    const monthIndex = Number(month) - 1
+    return monthIndex >= 0 && monthIndex < 12 ? `${months[monthIndex]} ${year}` : value
+  }
+
+  watch(items, (entries) => {
+    entries.forEach((item: any) => {
+      if (!item.startDate && !item.endDate) return
+      const start = formatDate(item.startDate)
+      const end = item.endDate ? formatDate(item.endDate) : 'Present'
+      const duration = start ? `${start} – ${end}` : end
+      if (item.duration !== duration) item.duration = duration
+    })
+  }, { deep: true })
 
   defineExpose({ experience: items })
 </script>
