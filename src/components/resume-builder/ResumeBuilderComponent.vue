@@ -78,7 +78,7 @@
             {{ storageWarning }}
           </v-alert>
           <v-btn
-            class="generate-btn"
+            class="builder-action-btn generate-btn"
             color="primary"
             :loading="isGenerating"
             size="large"
@@ -88,7 +88,7 @@
             Download as PDF
           </v-btn>
           <v-btn
-            class="fill-sample-btn"
+            class="builder-action-btn fill-sample-btn"
             color="primary"
             prepend-icon="fas fa-magic"
             size="large"
@@ -98,6 +98,7 @@
             Fill Sample Resume
           </v-btn>
           <v-btn
+            class="builder-action-btn clear-btn"
             color="primary"
             size="large"
             variant="outlined"
@@ -919,15 +920,35 @@
   height: fit-content;
 }
 .builder-actions {
-  display: flex;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
   margin-top: 1.5rem;
-  flex-wrap: wrap;
+  width: 100%;
+}
+.export-format-select,
+.draft-notice,
+.clear-btn {
+  grid-column: 1 / -1;
+}
+.export-format-select,
+.builder-action-btn {
+  width: 100%;
+  min-width: 0;
+}
+.builder-action-btn {
+  min-height: 48px;
+  height: 48px;
+  padding-inline: 0.75rem;
+}
+.builder-action-btn :deep(.v-btn__content) {
+  min-width: 0;
+  white-space: nowrap;
 }
 .generate-btn {
   background: linear-gradient(135deg, #8dc63f 0%, #5a8f24 100%);
   font-weight: 600;
-  border-radius: 50px;
+  border-radius: 8px;
 }
 .generate-btn:hover {
   background: linear-gradient(135deg, #9dd44a 0%, #6fa82e 100%);
@@ -943,14 +964,16 @@
 }
 @media (max-width: 900px) {
   .resume-builder-container { padding: 1rem 0; }
-  .builder-actions { flex-direction: column; }
-  .generate-btn { width: 100%; }
+  .builder-actions { grid-template-columns: minmax(0, 1fr); }
+  .generate-btn,
+  .fill-sample-btn { grid-column: 1 / -1; }
   .form-section { margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
 }
 @media (max-width: 900px) {
   .resume-builder-container { padding: 1rem 0; }
-  .builder-actions { flex-direction: column; }
-  .generate-btn { width: 100%; }
+  .builder-actions { grid-template-columns: minmax(0, 1fr); }
+  .generate-btn,
+  .fill-sample-btn { grid-column: 1 / -1; }
   .form-section { margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
 }
 

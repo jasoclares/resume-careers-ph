@@ -29,8 +29,8 @@
             />
           </div>
 
-          <v-row dense>
-            <v-col cols="12" sm="6">
+          <div class="experience-grid">
+            <div class="experience-field experience-field--company">
               <v-text-field
                 v-model="item.company"
                 autocomplete="organization"
@@ -38,8 +38,8 @@
                 label="Company / Employer"
                 variant="outlined"
               />
-            </v-col>
-            <v-col cols="12" sm="6">
+            </div>
+            <div class="experience-field experience-field--position">
               <v-text-field
                 v-model="item.position"
                 autocomplete="organization-title"
@@ -47,8 +47,8 @@
                 label="Job Title"
                 variant="outlined"
               />
-            </v-col>
-            <v-col cols="12" sm="6">
+            </div>
+            <div class="experience-field experience-field--location">
               <v-text-field
                 v-model="item.vessel"
                 autocomplete="off"
@@ -56,8 +56,8 @@
                 label="Company Office Location"
                 variant="outlined"
               />
-            </v-col>
-            <v-col cols="12" sm="3">
+            </div>
+            <div class="experience-field experience-field--start">
               <v-text-field
                 v-model="item.startDate"
                 autocomplete="off"
@@ -66,8 +66,8 @@
                 type="date"
                 variant="outlined"
               />
-            </v-col>
-            <v-col cols="12" sm="3">
+            </div>
+            <div class="experience-field experience-field--end">
               <v-text-field
                 v-model="item.endDate"
                 autocomplete="off"
@@ -76,8 +76,8 @@
                 type="date"
                 variant="outlined"
               />
-            </v-col>
-            <v-col cols="12">
+            </div>
+            <div class="experience-field experience-field--description">
               <v-textarea
                 v-model="item.description"
                 autocomplete="off"
@@ -87,8 +87,8 @@
                 auto-grow
                 variant="outlined"
               />
-            </v-col>
-          </v-row>
+            </div>
+          </div>
         </div>
       </TransitionGroup>
 
@@ -167,6 +167,42 @@
   padding: 0.85rem 1rem 0.25rem;
   margin-bottom: 0.85rem;
   background: #fff;
+  container-type: inline-size;
+}
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.75rem;
+}
+.experience-field { min-width: 0; }
+.experience-field--location,
+.experience-field--description { grid-column: 1 / -1; }
+.experience-field :deep(.v-field),
+.experience-field :deep(.v-input) { min-width: 0; width: 100%; }
+.experience-field :deep(.v-field__input) {
+  min-width: 0;
+  width: 100%;
+}
+.experience-field :deep(input[type='date']) {
+  min-width: 0;
+  width: 100%;
+}
+@container (max-width: 520px) {
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .experience-field--company,
+  .experience-field--position,
+  .experience-field--location,
+  .experience-field--start,
+  .experience-field--end,
+  .experience-field--description {
+    grid-column: 1;
+  }
+  .experience-field--start,
+  .experience-field--end {
+    width: 100%;
+  }
 }
 .entry-card__head {
   display: flex;
